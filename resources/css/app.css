@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    body {
+        @apply bg-orange-50 text-gray-900;
+    }
+}
+
+@layer components {
+    .vacez-card {
+        @apply bg-white/80 backdrop-blur-lg border border-orange-100 shadow-xl rounded-2xl p-6 transition-all duration-300 hover:shadow-orange-200/50 hover:scale-[1.02];
+    }
+    
+    .vacez-button-primary {
+        @apply bg-gradient-to-r from-orange-600 to-orange-500 text-white font-bold py-2 px-6 rounded-xl shadow-lg hover:shadow-orange-500/40 hover:-translate-y-1 active:scale-95 transition-all duration-200;
+    }
+
+    .vacez-input {
+        @apply w-full bg-white/50 border-orange-200 rounded-xl focus:ring-orange-500 focus:border-orange-500 transition-all duration-200;
+    }
+
+    .animate-in {
+        animation: fadeIn 0.6s ease-out forwards;
+    }
+
+    .animate-slide-up {
+        animation: slideUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    @apply bg-orange-50;
+}
+::-webkit-scrollbar-thumb {
+    @apply bg-orange-300 rounded-full hover:bg-orange-400;
+}
